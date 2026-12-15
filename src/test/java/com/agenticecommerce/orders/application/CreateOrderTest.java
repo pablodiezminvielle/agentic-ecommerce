@@ -123,6 +123,15 @@ class CreateOrderTest {
         assertThat(repository.saveCalls).isEqualTo(1);
     }
 
+    @Test
+    void doesNotClassifyRepositoryArgumentFailureAsInvalidOrder() {
+        repository.failure = new IllegalArgumentException("internal storage failure");
+
+        assertThatThrownBy(() -> useCase().execute(new CreateOrderCommand("c", List.of(line("s", 1, "1.00")))))
+                .isSameAs(repository.failure);
+        assertThat(repository.saveCalls).isEqualTo(1);
+    }
+
     private CreateOrder useCase() {
         return new CreateOrder(repository, USD, Clock.fixed(NOW, ZoneOffset.UTC), () -> ID);
     }

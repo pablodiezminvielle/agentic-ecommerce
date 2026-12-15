@@ -4,6 +4,7 @@ import com.agenticecommerce.orders.domain.Money;
 import com.agenticecommerce.orders.domain.Order;
 import com.agenticecommerce.orders.domain.OrderLine;
 import java.time.Clock;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Currency;
 import java.util.List;
@@ -38,14 +39,21 @@ public final class CreateOrder {
         if (command.lines().isEmpty() || command.lines().size() > 100) {
             throw new IllegalArgumentException("Order must have 1 to 100 lines");
         }
-        List<OrderLine> lines = new ArrayList<>(command.lines().size());
-        for (CreateOrderLineCommand line : command.lines()) {
-            if (line == null) {
-                throw new IllegalArgumentException("Order line command is required");
+        UUID id = uuidSupplier.get();
+        Instant createdAt = clock.instant();
+        Order order;
+        try {
+            List<OrderLine> lines = new ArrayList<>(command.lines().size());
+            for (CreateOrderLineCommand line : command.lines()) {
+                if (line == null) {
+                    throw new IllegalArgumentException("Order line command is required");
+                }
+                lines.add(OrderLine.create(line.sku(), line.quantity(), Money.of(line.unitPrice(), currency)));
             }
-            lines.add(OrderLine.create(line.sku(), line.quantity(), Money.of(line.unitPrice(), currency)));
+            order = Order.create(id, command.customerId(), createdAt, currency, lines);
+        } catch (IllegalArgumentException exception) {
+            throw new InvalidOrderException(exception.getMessage(), exception);
         }
-        Order order = Order.create(uuidSupplier.get(), command.customerId(), clock.instant(), currency, lines);
         repository.save(order);
         return order;
     }
