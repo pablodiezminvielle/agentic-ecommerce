@@ -35,4 +35,19 @@ class OrderLineEntity {
 
     protected OrderLineEntity() {
     }
+
+    OrderLineEntity(UUID orderId, int lineNumber, String sku, int quantity,
+                    BigDecimal unitPrice, BigDecimal lineTotal) {
+        this.orderId = orderId;
+        this.lineNumber = lineNumber;
+        this.sku = sku;
+        this.quantity = quantity;
+        this.unitPrice = unitPrice;
+        this.lineTotal = lineTotal;
+    }
+
+    String sku() { return sku; }
+    int quantity() { return quantity; }
+    BigDecimal unitPrice() { return unitPrice; }
+    BigDecimal lineTotal() { return lineTotal; }
 }

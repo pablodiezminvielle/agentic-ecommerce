@@ -35,4 +35,20 @@ class OrderEntity {
 
     protected OrderEntity() {
     }
+
+    OrderEntity(UUID id, String customerId, String status, String currency, BigDecimal total, Instant createdAt) {
+        this.id = id;
+        this.customerId = customerId;
+        this.status = status;
+        this.currency = currency;
+        this.total = total;
+        this.createdAt = createdAt;
+    }
+
+    UUID id() { return id; }
+    String customerId() { return customerId; }
+    String status() { return status; }
+    String currency() { return currency; }
+    BigDecimal total() { return total; }
+    Instant createdAt() { return createdAt; }
 }

@@ -1,6 +1,6 @@
 # Order Service
 
-Milestone 1 bootstraps the single-module Java 21 Spring Boot service. The order API is planned for a later milestone. This initial service exposes only Actuator health and requires a local PostgreSQL database. It is intended for trusted local use.
+The single-module Java 21 Spring Boot service now includes the domain, application use cases, and PostgreSQL persistence adapter. The order API is planned for a later milestone. The running service currently exposes only Actuator health and requires a local PostgreSQL database. It is intended for trusted local use.
 
 ## Requirements
 
@@ -37,7 +37,7 @@ In another terminal, check the service:
 curl -fsS http://127.0.0.1:8080/actuator/health
 ```
 
-The response is `{"status":"UP"}`. Startup applies the Flyway migration and validates the JPA mappings against the database schema. There is no order endpoint yet, so the create-then-read smoke test belongs to the REST milestone.
+The response is `{"status":"UP"}`. Startup applies the Flyway migration and validates the JPA mappings against the database schema. The persistence adapter writes each order and its ordered lines in one transaction and reconstructs orders using their stored currency. There is no order endpoint yet, so the create-then-read smoke test belongs to the REST milestone.
 
 ## Build and test
 
@@ -46,4 +46,4 @@ mvn test
 mvn verify
 ```
 
-`mvn test` runs `*Test` unit tests. `mvn verify` also runs `*IT` integration tests, including a fresh PostgreSQL Testcontainer startup, migration, and JPA schema validation. Docker must be available for `mvn verify`.
+`mvn test` runs `*Test` unit tests. `mvn verify` also runs `*IT` integration tests, including fresh PostgreSQL Testcontainers, migration, JPA schema validation, aggregate round trips, atomic rollback, and database constraints. Docker must be available for `mvn verify`.
