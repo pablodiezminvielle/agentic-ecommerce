@@ -25,6 +25,22 @@ Java 21, Spring Boot 3.5.16 (Web, Data JPA, Validation, Actuator), Maven, Postgr
 
 The single Maven module uses `com.agenticecommerce.orders` and keeps dependencies pointing inward. Domain models, REST DTOs, and JPA entities are separate.
 
+This system context diagram shows runtime interactions:
+
+```mermaid
+flowchart LR
+    client[API client]
+    service[Order Service]
+    database[(PostgreSQL)]
+
+    client -->|POST /api/v1/orders| service
+    client -->|GET /api/v1/orders/{id}| service
+    service -->|HTTP responses| client
+    service -->|JPA reads and writes| database
+```
+
+See [architecture documentation](docs/architecture.md) for source-code dependencies and the order creation sequence.
+
 | Package | Responsibility |
 | --- | --- |
 | `domain` | `Order` aggregate, order lines, money, status, and business invariants; Java only. |
