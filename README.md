@@ -1,5 +1,7 @@
 # Order Service
 
+[![CI](https://github.com/pablodiezminvielle/agentic-ecommerce/actions/workflows/ci.yml/badge.svg)](https://github.com/pablodiezminvielle/agentic-ecommerce/actions/workflows/ci.yml)
+
 The single-module Java 21 Spring Boot service exposes an order API backed by PostgreSQL. It is intended for trusted local use: requests are unauthenticated and callers supply prices.
 
 ## Requirements
