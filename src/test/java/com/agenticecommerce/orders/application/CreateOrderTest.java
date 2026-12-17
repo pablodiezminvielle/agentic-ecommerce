@@ -48,6 +48,17 @@ class CreateOrderTest {
     }
 
     @Test
+    void truncatesCreationTimeToPostgresMicrosecondPrecision() {
+        Instant clockTime = Instant.parse("2026-12-14T12:00:00.450532697Z");
+        CreateOrder useCase = new CreateOrder(repository, USD, Clock.fixed(clockTime, ZoneOffset.UTC), () -> ID);
+
+        Order order = useCase.execute(new CreateOrderCommand("customer", List.of(line("sku", 1, "1.00"))));
+
+        assertThat(order.createdAt()).isEqualTo(Instant.parse("2026-12-14T12:00:00.450532Z"));
+        assertThat(repository.saved.createdAt()).isEqualTo(order.createdAt());
+    }
+
+    @Test
     void invalidCommandsNeverCallSave() {
         CreateOrder useCase = useCase();
         List<CreateOrderCommand> invalid = new ArrayList<>();

@@ -43,7 +43,7 @@ The response is `{"status":"UP"}`. Startup applies the Flyway migration and vali
 
 ## Order API
 
-`POST /api/v1/orders` accepts a customer ID and 1–100 lines. Customer IDs must be nonblank and at most 100 characters; SKUs must be nonblank and at most 64 characters. Quantities must be 1–10,000 and unit prices must be nonnegative. Prices must fit `numeric(19,3)` and the configured currency precision; totals must also fit `numeric(19,3)`. A successful request returns `201 Created`, a relative `Location` header, and the order with its ID, `CREATED` status, currency, creation time, lines, and calculated totals. `GET /api/v1/orders/{id}` returns the same representation or `404` if the order does not exist.
+`POST /api/v1/orders` accepts a customer ID and 1–100 lines. Customer IDs must be nonblank and at most 100 characters; SKUs must be nonblank and at most 64 characters. Quantities must be 1–10,000 and unit prices must be nonnegative. Prices must fit `numeric(19,3)` and the configured currency precision; totals must also fit `numeric(19,3)`. A successful request returns `201 Created`, a relative `Location` header, and the order with its ID, `CREATED` status, currency, creation time, lines, and calculated totals. Creation times have microsecond precision, matching PostgreSQL storage. `GET /api/v1/orders/{id}` returns the same representation or `404` if the order does not exist.
 
 Run this create-then-read smoke test while the service is running:
 

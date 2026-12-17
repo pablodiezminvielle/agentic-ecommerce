@@ -5,6 +5,7 @@ import com.agenticecommerce.orders.domain.Order;
 import com.agenticecommerce.orders.domain.OrderLine;
 import java.time.Clock;
 import java.time.Instant;
+import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.Currency;
 import java.util.List;
@@ -40,7 +41,7 @@ public final class CreateOrder {
             throw new IllegalArgumentException("Order must have 1 to 100 lines");
         }
         UUID id = uuidSupplier.get();
-        Instant createdAt = clock.instant();
+        Instant createdAt = clock.instant().truncatedTo(ChronoUnit.MICROS);
         Order order;
         try {
             List<OrderLine> lines = new ArrayList<>(command.lines().size());
