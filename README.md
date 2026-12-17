@@ -149,6 +149,8 @@ The GitHub Actions workflow runs `mvn -B -ntp verify` on pushes and pull request
 
 ## Agentic Software Engineering workflow
 
+See the [agentic workflow guide](docs/agentic-workflow.md) for the development process, evidence, case studies, and trade-offs.
+
 OpenAI Codex was used during development with:
 
 - **Plan Mode and Spec-Driven Development:** `PLAN.md` defines scope and acceptance criteria; `docs/specs/` records milestone-level decisions before implementation.
