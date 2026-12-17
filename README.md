@@ -33,10 +33,10 @@ flowchart LR
     service[Order Service]
     database[(PostgreSQL)]
 
-    client -->|POST /api/v1/orders| service
-    client -->|GET /api/v1/orders/{id}| service
-    service -->|HTTP responses| client
-    service -->|JPA reads and writes| database
+    client -->|"POST /api/v1/orders"| service
+    client -->|"GET /api/v1/orders/{id}"| service
+    service -->|"HTTP responses"| client
+    service -->|"JPA reads and writes"| database
 ```
 
 See [architecture documentation](docs/architecture.md) for source-code dependencies and the order creation sequence.
