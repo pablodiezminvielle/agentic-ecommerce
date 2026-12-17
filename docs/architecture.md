@@ -96,3 +96,10 @@ sequenceDiagram
 ```
 
 Request and domain validation failures become `400` Problem Details responses. A failed persistence transaction rolls back the complete aggregate.
+
+## Architecture decisions
+
+- [ADR 0001: Inward dependencies in one module](adr/0001-clean-architecture.md)
+- [ADR 0002: Persist the order aggregate atomically](adr/0002-transactional-persistence.md)
+- [ADR 0003: Exact currency-aware monetary values](adr/0003-monetary-representation.md)
+- [ADR 0004: Separate fast tests from PostgreSQL integration tests](adr/0004-testing-strategy.md)

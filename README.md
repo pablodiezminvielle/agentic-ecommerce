@@ -40,6 +40,7 @@ flowchart LR
 ```
 
 See [architecture documentation](docs/architecture.md) for source-code dependencies and the order creation sequence.
+The [architecture decision records](docs/adr/) explain the implemented choices and their trade-offs.
 
 | Package | Responsibility |
 | --- | --- |
